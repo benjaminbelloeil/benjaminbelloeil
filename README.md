@@ -5,11 +5,8 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/benjaminbelloeil/"><img src="./assets/link-linkedin.svg" height="44" alt="LinkedIn profile" /></a>
-  <a href="https://www.hackerrank.com/profile/benjaminbelloeil"><img src="./assets/link-hackerrank.svg" height="44" alt="HackerRank profile" /></a>
-  <a href="https://www.instagram.com/benjaminbelloeil_/"><img src="./assets/link-instagram.svg" height="44" alt="Instagram profile" /></a>
-  <a href="https://open.spotify.com/user/74s9ly4x7b0vrvlyzmx9iwr3w"><img src="./assets/link-spotify.svg" height="44" alt="Spotify profile" /></a>
+<p>
+  <a href="https://www.linkedin.com/in/benjaminbelloeil/"><picture><source media="(max-width: 600px)" srcset="./assets/link-linkedin-mobile.svg" /><img width="25%" src="./assets/link-linkedin.svg" alt="LinkedIn profile" /></picture></a><a href="https://www.hackerrank.com/profile/benjaminbelloeil"><picture><source media="(max-width: 600px)" srcset="./assets/link-hackerrank-mobile.svg" /><img width="25%" src="./assets/link-hackerrank.svg" alt="HackerRank profile" /></picture></a><a href="https://www.instagram.com/benjaminbelloeil_/"><picture><source media="(max-width: 600px)" srcset="./assets/link-instagram-mobile.svg" /><img width="25%" src="./assets/link-instagram.svg" alt="Instagram profile" /></picture></a><a href="https://open.spotify.com/user/74s9ly4x7b0vrvlyzmx9iwr3w"><picture><source media="(max-width: 600px)" srcset="./assets/link-spotify-mobile.svg" /><img width="25%" src="./assets/link-spotify.svg" alt="Spotify profile" /></picture></a>
 </p>
 
 <p>

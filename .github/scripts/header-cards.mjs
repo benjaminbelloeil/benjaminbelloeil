@@ -116,9 +116,24 @@ function header(mobile) {
   ]);
 }
 
-function link(name, href) {
-  return svg(160, 44, name, [
-    frame(0, 0, 160, 44), image(18, 12, 20, href), text(50, 27, name, { size: 15, weight: 600 })
+// Four links sit edge to edge at 25% width each. Shifting each button inside its image
+// leaves even gaps while the row's outer edges stay flush with the cards.
+function link(name, href, position, mobile) {
+  const [w, h, gap] = mobile ? [105, 66, 8] : [225, 52, 12];
+  const x = (position * gap) / LINKS.length;
+  const width = w - gap + gap / LINKS.length;
+  const center = x + width / 2;
+  if (mobile) {
+    return svg(w, h, name, [
+      frame(x, 0, width, h), image(center - 11, 12, 22, href),
+      text(center, 53, name, { size: 12, weight: 600, anchor: 'middle' })
+    ]);
+  }
+  // Icon and label are centred together, using an approximate label width.
+  const start = center - (32 + name.length * 8.4) / 2;
+  return svg(w, h, name, [
+    frame(x, 0, width, h), image(start.toFixed(1), 15, 22, href),
+    text((start + 32).toFixed(1), 32, name, { size: 16, weight: 600 })
   ]);
 }
 
@@ -152,6 +167,9 @@ const files = [
   ['header.svg', header(false)], ['header-mobile.svg', header(true)],
   ['stack.svg', stack(icons, false)], ['stack-mobile.svg', stack(icons, true)]
 ];
-for (const [id, name, source] of LINKS) files.push([`link-${id}.svg`, link(name, await icon(source))]);
+for (const [i, [id, name, source]] of LINKS.entries()) {
+  const href = await icon(source);
+  files.push([`link-${id}.svg`, link(name, href, i, false)], [`link-${id}-mobile.svg`, link(name, href, i, true)]);
+}
 for (const [name, content] of files) await writeFile(resolve(output, name), content);
 console.log(`Wrote ${files.map(([name]) => name).join(', ')}`);
