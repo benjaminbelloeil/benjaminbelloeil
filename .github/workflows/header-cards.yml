@@ -1,0 +1,49 @@
+name: Update header and stack
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/header-cards.yml
+      - .github/scripts/header-cards.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: header-cards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the icon sets
+        run: npm install --prefix "$RUNNER_TEMP/icons" --ignore-scripts --no-audit --no-fund devicon@2.18.0 simple-icons@16.42.0
+      - name: Generate the images
+        env:
+          ICON_MODULES: ${{ runner.temp }}/icons/node_modules
+        run: node .github/scripts/header-cards.mjs
+      - name: Commit the images if they changed
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git add -- assets/header*.svg assets/stack*.svg assets/link-*.svg
+          if git diff --cached --quiet; then
+            echo "Images are already up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh header and stack images"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
+            sleep 5
+          done
+          exit 1

@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const C = {
+export const C = {
   surface: '#111111', border: '#383838', grid: '#262626', track: '#262626',
   text: '#F1F1F1', soft: '#CACACA', muted: '#A0A0A0', green: '#3FB950', orange: '#FF9A3C'
 };
@@ -131,13 +131,13 @@ const date = (d, options = { month: 'short', day: 'numeric' }) =>
   new Date(d).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
 const withYear = { month: 'short', day: 'numeric', year: 'numeric' };
 
-const text = (x, y, value, { size = 14, fill = C.text, weight = 400, anchor = 'start' } = {}) =>
+export const text = (x, y, value, { size = 14, fill = C.text, weight = 400, anchor = 'start' } = {}) =>
   `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(value)}</text>`;
-const frame = (x, y, w, h) =>
+export const frame = (x, y, w, h) =>
   `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="12" fill="${C.surface}" stroke="${C.border}"/>`;
 
 // Animations only describe the starting state, so a renderer without them still shows everything.
-const svg = (w, h, label, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+export const svg = (w, h, label, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", Arial, sans-serif }
 .up { transform-box: fill-box; transform-origin: bottom; animation: up .7s cubic-bezier(.2,.8,.2,1) backwards }
