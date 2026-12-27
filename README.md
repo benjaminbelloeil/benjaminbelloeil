@@ -116,12 +116,31 @@
 
 </br>
 
-<div>
-<a href="https://github.com/benjaminbelloeil?tab=overview"><img align="top" width="100%" src="./assets/profile-details.svg" alt="Benjamin Belloeil's GitHub contributions over the past year" /></a><a href="https://github.com/benjaminbelloeil?tab=overview"><img align="top" width="50%" src="./assets/stats.svg" alt="GitHub stats: stars, commits, pull requests, issues, and repositories contributed to" /></a><a href="https://github.com/benjaminbelloeil?tab=repositories"><img align="top" width="50%" src="./assets/top-languages.svg" alt="Most-used languages by repository count" /></a>
-</div>
+<p>
+  <a href="https://github.com/benjaminbelloeil?tab=overview">
+    <picture>
+      <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg" />
+      <img width="100%" src="./assets/activity.svg" alt="My GitHub contributions per week over the last 12 months" />
+    </picture>
+  </a>
+</p>
 
 <p>
-<a href="https://github.com/benjaminbelloeil?tab=overview"><img align="top" width="100%" src="./assets/streak.svg" alt="Total GitHub contributions, current streak, and longest streak" /></a>
+  <a href="https://github.com/benjaminbelloeil?tab=repositories">
+    <picture>
+      <source media="(max-width: 600px)" srcset="./assets/overview-mobile.svg" />
+      <img width="100%" src="./assets/overview.svg" alt="All-time GitHub stats and my top languages by number of repositories" />
+    </picture>
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/benjaminbelloeil?tab=overview">
+    <picture>
+      <source media="(max-width: 600px)" srcset="./assets/streak-mobile.svg" />
+      <img width="100%" src="./assets/streak.svg" alt="Total GitHub contributions, current streak, and longest streak" />
+    </picture>
+  </a>
 </p>
 
 
