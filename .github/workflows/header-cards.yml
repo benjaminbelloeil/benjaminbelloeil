@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/header-cards.yml
       - .github/scripts/header-cards.mjs
+      - .github/scripts/profile-cards.mjs
+      - .github/scripts/project-icons/**
 
 permissions:
   contents: write
@@ -34,7 +36,7 @@ jobs:
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
-          git add -- assets/header*.svg assets/stack*.svg assets/link-*.svg
+          git add -- assets/header*.svg assets/footer*.svg assets/stack*.svg assets/link-*.svg assets/project-*.svg
           if git diff --cached --quiet; then
             echo "Images are already up to date."
             exit 0
