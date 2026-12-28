@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="225" height="52" viewBox="0 0 225 52" role="img" aria-label="HackerRank">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", Arial, sans-serif }
+.up { transform-box: fill-box; transform-origin: bottom; animation: up .7s cubic-bezier(.2,.8,.2,1) backwards }
+.right { transform-box: fill-box; transform-origin: left; animation: right .8s cubic-bezier(.2,.8,.2,1) backwards }
+.ring { animation: ring 1s cubic-bezier(.2,.8,.2,1) backwards }
+@keyframes up { from { transform: scaleY(0) } }
+@keyframes right { from { transform: scaleX(0) } }
+@keyframes ring { from { stroke-dasharray: 0 1000 } }
+@media (prefers-reduced-motion: reduce) { .up, .right, .ring { animation: none } }
+</style>
+<rect x="3.5" y="0.5" width="215" height="51" rx="12" fill="#FFFFFF" stroke="#D1D9E0"/>
+<image x="53.0" y="15" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDBFQTY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SGFja2VyUmFuazwvdGl0bGU+PHBhdGggZD0iTTAgMHYyNGgyNFYwem05Ljk1IDguMDAyaDEuODA1Yy4wNjEgMCAuMTExLjA1LjExMS4xMTF2Ny43NjdjMCAuMDYxLS4wNS4xMTEtLjExLjExMUg5Ljk1Yy0uMDYxIDAtLjExMS0uMDUtLjExMS0uMTF2LTIuODdINy44OTR2Mi44N2MwIC4wNi0uMDUuMTEtLjExLjExSDUuOTc2YS4xMS4xMSAwIDAxLS4xMS0uMTFWOC4xMTJjMC0uMDYuMDUtLjExLjExLS4xMWgxLjgwNmMuMDYxIDAgLjExLjA1LjExLjExdjIuODY5SDkuODR2LTIuODdjMC0uMDYuMDUtLjExLjExLS4xMXptMi45OTkgMGg1Ljc3OGMuMDYxIDAgLjExMS4wNS4xMTEuMTF2Ny43NjdhLjExLjExIDAgMDEtLjExLjExMmgtNS43OGEuMTEuMTEgMCAwMS0uMTEtLjExVjguMTExYzAtLjA2LjA1LS4xMS4xMS0uMTF6Ii8+PC9zdmc+"/>
+<text x="85.0" y="32" font-size="16" fill="#1F2328" font-weight="600" text-anchor="start">HackerRank</text>
+</svg>

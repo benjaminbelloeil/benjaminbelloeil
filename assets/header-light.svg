@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="Benjamin Belloeil. Full-stack software and mobile apps. Monterrey, Mexico. Now building JobBear, a job tracker that updates itself.">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", Arial, sans-serif }
+.up { transform-box: fill-box; transform-origin: bottom; animation: up .7s cubic-bezier(.2,.8,.2,1) backwards }
+.right { transform-box: fill-box; transform-origin: left; animation: right .8s cubic-bezier(.2,.8,.2,1) backwards }
+.ring { animation: ring 1s cubic-bezier(.2,.8,.2,1) backwards }
+@keyframes up { from { transform: scaleY(0) } }
+@keyframes right { from { transform: scaleX(0) } }
+@keyframes ring { from { stroke-dasharray: 0 1000 } }
+@media (prefers-reduced-motion: reduce) { .up, .right, .ring { animation: none } }
+</style>
+<style>
+.twinkle { animation: twinkle 6s ease-in-out infinite }
+@keyframes twinkle { 50% { opacity: .25 } }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none } }
+</style>
+<rect x="0.5" y="0.5" width="899" height="219" rx="12" fill="#FFFFFF" stroke="#D1D9E0"/>
+<g opacity="0.45"><rect x="652" y="22.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.59"><rect x="652" y="42.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.45"><rect x="652" y="102.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.45"><rect x="652" y="142.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.81"><rect x="672" y="22.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.51"><rect x="672" y="82.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.51"><rect x="672" y="122.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.51"><rect x="672" y="182.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.56"><rect x="692" y="62.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.56"><rect x="692" y="102.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.56"><rect x="692" y="122.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.56"><rect x="692" y="182.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.62"><rect x="712" y="122.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.62"><rect x="712" y="162.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.67"><rect x="732" y="22.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.67"><rect x="732" y="42.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.67"><rect x="732" y="82.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.67"><rect x="732" y="102.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.67"><rect x="732" y="122.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.67"><rect x="732" y="162.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.34"><rect x="732" y="182.0" width="16" height="16" rx="3" fill="#E8751A"/></g>
+<g opacity="0.73"><rect x="752" y="22.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.73"><rect x="752" y="42.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.42"><rect x="752" y="62.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.73"><rect x="752" y="82.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.73"><rect x="752" y="102.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.73"><rect x="752" y="162.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.78"><rect x="772" y="22.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.78"><rect x="772" y="42.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.78"><rect x="772" y="62.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.78"><rect x="772" y="82.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.78"><rect class="twinkle" style="animation-delay:-5.0s" x="772" y="102.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.78"><rect x="772" y="122.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.78"><rect x="772" y="142.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.91"><rect class="twinkle" style="animation-delay:-4.5s" x="772" y="162.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.78"><rect x="772" y="182.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.32"><rect x="792" y="22.0" width="16" height="16" rx="3" fill="#E8751A"/></g>
+<g opacity="0.84"><rect x="792" y="42.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.84"><rect x="792" y="62.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.84"><rect x="792" y="102.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.84"><rect x="792" y="122.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.65"><rect x="792" y="142.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.66"><rect class="twinkle" style="animation-delay:-3.8s" x="792" y="162.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.89"><rect x="812" y="22.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.89"><rect x="812" y="42.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.57"><rect class="twinkle" style="animation-delay:-3.1s" x="812" y="62.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.88"><rect x="812" y="102.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.52"><rect x="812" y="122.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.89"><rect x="812" y="142.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.89"><rect x="812" y="162.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.89"><rect x="812" y="182.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.95"><rect x="832" y="22.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.64"><rect x="832" y="42.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.95"><rect x="832" y="62.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.56"><rect class="twinkle" style="animation-delay:-6.0s" x="832" y="102.0" width="16" height="16" rx="3" fill="#E8751A"/></g>
+<g opacity="0.95"><rect x="832" y="122.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.95"><rect x="832" y="142.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.95"><rect x="832" y="162.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.97"><rect x="832" y="182.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="1.00"><rect x="852" y="22.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="1.00"><rect x="852" y="42.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.94"><rect x="852" y="62.0" width="16" height="16" rx="3" fill="#E8751A"/></g>
+<g opacity="1.00"><rect x="852" y="82.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="1.00"><rect x="852" y="102.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.91"><rect x="852" y="122.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.82"><rect x="852" y="142.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="1.00"><rect x="852" y="162.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.65"><rect class="twinkle" style="animation-delay:-0.5s" x="852" y="182.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<text x="32" y="92" font-size="64" fill="#1F2328" font-weight="700" text-anchor="start">Benjamin Belloeil</text>
+<text x="35" y="129" font-size="19" fill="#424A53" font-weight="400" text-anchor="start">Full-stack software &#38; mobile apps</text>
+<text x="35" y="155" font-size="15" fill="#59636E" font-weight="400" text-anchor="start">Monterrey, Mexico</text>
+<circle class="twinkle" cx="39" cy="183" r="4" fill="#2DA44E"/>
+<text x="51" y="188" font-size="15" fill="#424A53" font-weight="400" text-anchor="start">Now building JobBear, a job tracker that updates itself</text>
+</svg>

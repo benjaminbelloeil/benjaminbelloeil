@@ -36,7 +36,7 @@ jobs:
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
-          git add -- assets/activity*.svg assets/overview*.svg assets/streak*.svg
+          git add -- assets/activity*.svg assets/overview*.svg
           if git diff --cached --quiet; then
             echo "Cards are already up to date."
             exit 0

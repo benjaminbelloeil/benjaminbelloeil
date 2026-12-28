@@ -1,13 +1,28 @@
 // Regenerates the README activity cards from the GitHub GraphQL API.
-// Every card is written twice: a 900px layout and a 420px "-mobile" layout.
+// Every card is written four times: a 900px layout and a 420px "-mobile" layout, each in dark and "-light".
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const C = {
-  surface: '#111111', border: '#383838', grid: '#262626', track: '#262626',
-  text: '#F1F1F1', soft: '#CACACA', muted: '#A0A0A0', green: '#3FB950', orange: '#FF9A3C'
+const THEMES = {
+  dark: {
+    surface: '#111111', border: '#383838', grid: '#262626', cell: '#2A2A2A', ring: '#3D2A18',
+    text: '#F1F1F1', soft: '#CACACA', muted: '#A0A0A0', green: '#3FB950', orange: '#FF9A3C'
+  },
+  light: {
+    surface: '#FFFFFF', border: '#D1D9E0', grid: '#E6EAEF', cell: '#E1E5EA', ring: '#FBE3CF',
+    text: '#1F2328', soft: '#424A53', muted: '#59636E', green: '#2DA44E', orange: '#E8751A'
+  }
 };
+// The palette being drawn with. variants() switches it between renders.
+export const C = { ...THEMES.dark };
+
+// Draws a card in every layout and theme, as [file name, content] pairs.
+export const variants = (name, draw) => Object.keys(THEMES).flatMap((theme) => {
+  Object.assign(C, THEMES[theme]);
+  return [false, true].map((mobile) =>
+    [`${name}${mobile ? '-mobile' : ''}${theme === 'light' ? '-light' : ''}.svg`, draw(mobile, theme)]);
+});
 const DAY = 86_400_000;
 const MAX_LANGUAGES = 5;
 
@@ -225,27 +240,30 @@ export function activityCard(s, mobile) {
 
 export function overviewCard(s, logos, mobile) {
   const stats = [
-    ['Commits', s.commits], ['Pull requests', s.pullRequests], ['Public repos', s.repos.length],
-    ['Contributed to', s.contributedTo], ['Issues', s.issues], ['Stars', s.stars]
+    ['Contributions', s.total], ['Commits', s.commits], ['Pull requests', s.pullRequests],
+    ['Issues', s.issues], ['Public repos', s.repos.length],
+    s.stars ? ['Stars', s.stars] : ['Contributed to', s.contributedTo]
   ];
-  const [w, h] = mobile ? [420, 498] : [900, 260];
-  const pad = mobile ? 24 : 32;
-  const A = { x: 0, y: 0, w: mobile ? 420 : 444, h: mobile ? 222 : 260 };
-  const B = mobile ? { x: 0, y: 234, w: 420, h: 264 } : { x: 456, y: 0, w: 444, h: 260 };
+  const [w, h] = mobile ? [420, 642] : [900, 260];
+  const pad = mobile ? 24 : 26;
+  const [A, S, B] = mobile
+    ? [{ x: 0, y: 0, w: 420, h: 222 }, { x: 0, y: 234, w: 420, h: 132 }, { x: 0, y: 378, w: 420, h: 264 }]
+    : [{ x: 0, y: 0, w: 352, h: 260 }, { x: 364, y: 0, w: 188, h: 260 }, { x: 564, y: 0, w: 336, h: 260 }];
 
-  const col = (A.w - pad * 2) / 3;
-  const row = mobile ? 72 : 88;
+  const col = (A.w - pad * 2 + 8) / 3;
+  const row = mobile ? 72 : 80;
   const tiles = stats.map(([label, value], i) => {
-    const x = A.x + pad + (i % 3) * col;
-    const y = A.y + (mobile ? 98 : 106) + Math.floor(i / 3) * row;
-    return [text(x, y, num(value), { size: 30, weight: 700 }), text(x, y + 22, label, { size: 13, fill: C.muted })];
+    const x = (A.x + pad + (i % 3) * col).toFixed(1);
+    const y = A.y + (mobile ? 98 : 112) + Math.floor(i / 3) * row;
+    return [text(x, y, num(value), { size: mobile ? 30 : 28, weight: 700 }), text(x, y + 22, label, { size: 13, fill: C.muted })];
   });
 
   const shown = s.languages.slice(0, MAX_LANGUAGES);
   const rest = s.languages.slice(MAX_LANGUAGES);
   const max = Math.max(1, ...shown.map((l) => l.repos));
-  const barX = B.x + pad + 146;
-  const barW = B.w - pad * 2 - 146 - 32;
+  const labels = mobile ? 146 : 124;
+  const barX = B.x + pad + labels;
+  const barW = B.w - pad * 2 - labels - 26;
   const rows = shown.map((l, i) => {
     const y = B.y + 80 + i * 32;
     const color = readable(l.color);
@@ -261,16 +279,19 @@ export function overviewCard(s, logos, mobile) {
     ];
   });
   const others = rest.length ? `+ ${rest.length} more: ${rest.map((l) => l.name).join(', ')}` : '';
+  const limit = mobile ? 58 : 44;
 
-  return svg(w, h, `${stats.map(([l, v]) => `${l}: ${num(v)}`).join(', ')}. Main language by repository: ${shown.map((l) => `${l.name} ${l.repos}`).join(', ')}.`, [
+  return svg(w, h, `${stats.map(([l, v]) => `${l}: ${num(v)}`).join(', ')}. Current streak ${s.current.length} days, longest ${s.longest.length} days. Main language by repository: ${shown.map((l) => `${l.name} ${l.repos}`).join(', ')}.`, [
     frame(A.x, A.y, A.w, A.h),
     text(A.x + pad, A.y + 42, 'All-time stats', { size: 16, weight: 600 }),
+    text(A.x + A.w - pad, A.y + 42, `since ${date(s.firstDate, { month: 'short', year: 'numeric' })}`, { size: 12, fill: C.muted, anchor: 'end' }),
     tiles,
+    streakPanel(s, S, mobile),
     frame(B.x, B.y, B.w, B.h),
     text(B.x + pad, B.y + 42, 'Top languages', { size: 16, weight: 600 }),
     text(B.x + B.w - pad, B.y + 42, 'by number of repos', { size: 12, fill: C.muted, anchor: 'end' }),
     rows,
-    others && text(B.x + pad, B.y + 242, others.length > 58 ? `${others.slice(0, 57)}…` : others, { size: 12, fill: C.muted })
+    others && text(B.x + pad, B.y + 242, others.length > limit ? `${others.slice(0, limit - 1)}…` : others, { size: 12, fill: C.muted })
   ]);
 }
 
@@ -279,63 +300,61 @@ const shortName = (name) => {
   return short.length > 14 ? `${short.slice(0, 13)}…` : short;
 };
 
-// Lighten a language colour until it reaches 3:1 against the card.
+// Move a language colour towards the text colour until it stands out from the card. Light needs less,
+// because yellows turn olive well before 3:1 and every bar is labelled anyway.
 export function readable(hex) {
   let rgb = (/^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '#8B8B8B').match(/\w\w/g).map((c) => parseInt(c, 16));
   const luminance = (c) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-  const surface = luminance([17, 17, 17]);
-  while ((luminance(rgb) + 0.05) / (surface + 0.05) < 3) rgb = rgb.map((v) => Math.round(v + (255 - v) * 0.12));
+  const surface = luminance(C.surface.match(/\w\w/g).map((c) => parseInt(c, 16)));
+  const target = surface < 0.5 ? 255 : 0;
+  const contrast = () => {
+    const [low, high] = [luminance(rgb), surface].sort((a, b) => a - b);
+    return (high + 0.05) / (low + 0.05);
+  };
+  const enough = surface < 0.5 ? 3 : 1.8;
+  while (contrast() < enough) rgb = rgb.map((v) => Math.round(v + (target - v) * 0.12));
   return `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
 const FLAME = 'M1.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C-6.79 7.51-8 10.62-8 13.99-8 18.41-4.42 22 0 22s8-3.59 8-8.01C8 8.6 5.41 3.79 1.5.67zM-.29 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z';
 
-export function streakCard(s, mobile) {
-  const [w, h] = mobile ? [420, 196] : [900, 196];
-  const X = mobile ? [76, 210, 344] : [150, 450, 750];
-  const small = { size: mobile ? 11 : 12, fill: C.muted, anchor: 'middle' };
+function streakPanel(s, { x, y, w, h }, mobile) {
   const range = ({ start, end }) => {
     if (!start) return 'None yet';
     const [from, to, now] = [start, end, s.today].map((d) => d.slice(0, 4));
     const last = date(end, to === now && from === now ? undefined : withYear);
     return start === end ? last : `${date(start, from === to ? undefined : withYear)} – ${last}`;
   };
-  const side = (x, value, label, sub) => [
-    text(x, 88, num(value), { size: 34, weight: 700, anchor: 'middle' }),
-    text(x, 116, label, { anchor: 'middle', size: mobile ? 13 : 14 }),
-    text(x, 138, sub, small)
-  ];
   const around = 2 * Math.PI * 42;
   const progress = s.longest.length ? s.current.length / s.longest.length : 0;
-  const [cx, cy] = [X[1], 78];
+  const [cx, cy] = mobile ? [x + 76, y + h / 2] : [x + w / 2, y + 78];
+  const small = { size: 12, fill: C.muted };
+  const middle = { anchor: 'middle' };
 
-  return svg(w, h, `${num(s.total)} total contributions, current streak of ${s.current.length} days, longest streak of ${s.longest.length} days.`, [
-    frame(0, 0, w, h),
-    !mobile && [300, 600].map((x) => `<path d="M${x}.5 32v132" stroke="${C.border}"/>`),
-    side(X[0], s.total, mobile ? 'Total' : 'Total contributions', mobile ? `since ${date(s.firstDate, { month: 'short', year: 'numeric' })}` : `since ${date(s.firstDate, withYear)}`),
-    `<circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="#3D2A18" stroke-width="6"/>`,
+  return [
+    frame(x, y, w, h),
+    `<circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="${C.ring}" stroke-width="6"/>`,
     // The ring fills up as the current streak approaches the longest one.
     progress > 0 && `<circle class="ring" cx="${cx}" cy="${cy}" r="42" fill="none" stroke="${C.orange}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(progress * around).toFixed(1)} 1000" transform="rotate(-90 ${cx} ${cy})"/>`,
     `<path transform="translate(${cx} ${cy - 33}) scale(.9)" fill="${C.orange}" d="${FLAME}"/>`,
-    text(cx, cy + 20, num(s.current.length), { size: 30, weight: 700, anchor: 'middle' }),
-    text(cx, 150, 'Current streak', { weight: 600, anchor: 'middle', size: mobile ? 13 : 14 }),
-    text(cx, 171, range(s.current), small),
-    side(X[2], s.longest.length, 'Longest streak', range(s.longest))
-  ]);
+    text(cx, cy + 20, num(s.current.length), { size: 30, weight: 700, ...middle }),
+    mobile
+      ? [text(x + 148, y + 44, 'Current streak', { weight: 600 }), text(x + 148, y + 63, range(s.current), small),
+        text(x + 148, y + 93, `Longest: ${s.longest.length} days`), text(x + 148, y + 112, range(s.longest), small)]
+      : [text(cx, y + 150, 'Current streak', { weight: 600, ...middle }), text(cx, y + 169, range(s.current), { ...small, ...middle }),
+        `<path d="M${x + 26} ${y + 186}.5h${w - 52}" stroke="${C.grid}"/>`,
+        text(cx, y + 212, `Longest: ${s.longest.length} days`, middle), text(cx, y + 231, range(s.longest), { ...small, ...middle })]
+  ];
 }
 
 export async function writeCards(summary, output) {
   const logos = JSON.parse(await readFile(new URL('./language-logos.json', import.meta.url), 'utf8'));
   // Render everything before writing, so a failure never leaves a half-updated set.
-  const files = [false, true].flatMap((mobile) => {
-    const suffix = mobile ? '-mobile.svg' : '.svg';
-    return [
-      [`activity${suffix}`, activityCard(summary, mobile)],
-      [`overview${suffix}`, overviewCard(summary, logos, mobile)],
-      [`streak${suffix}`, streakCard(summary, mobile)]
-    ];
-  });
+  const files = [
+    ...variants('activity', (mobile) => activityCard(summary, mobile)),
+    ...variants('overview', (mobile) => overviewCard(summary, logos, mobile))
+  ];
   await mkdir(output, { recursive: true });
   for (const [name, content] of files) await writeFile(resolve(output, name), content);
 }
