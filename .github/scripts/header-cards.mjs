@@ -1,4 +1,4 @@
-// Builds the static part of the README: name header, link buttons, project cards, tech stack and footer.
+// Builds the static part of the README: name header, link buttons, project cards, tech stack, Readmade card and footer.
 // To change any of them, edit NOW, PROJECTS or STACK below and push: header-cards.yml rebuilds the images.
 // Icons are "folder/file" from Devicon, or "si:name#colour" from Simple Icons (no colour: the text colour).
 import { readFile, writeFile } from 'node:fs/promises';
@@ -141,6 +141,45 @@ function footer(mobile) {
   ]);
 }
 
+// The Readmade logo on a 32 by 32 grid. Its pieces land one after the other.
+const MARK = [
+  ['#39d353', 'M6.5 5.5h5.7v21H6.5z'],
+  ['#8df09d', 'M12.2 5.5h6.3a6.5 6.5 0 0 1 6.5 6.5h-5.7a1.3 1.3 0 0 0-1.3-1.3h-5.8z'],
+  ['#26a641', 'M25 12a6.5 6.5 0 0 1-6.5 6.5h-6.3v-5.2h5.8a1.3 1.3 0 0 0 1.3-1.3z'],
+  ['#ff8a1f', 'M12.2 18.5h6.3l6.8 8h-7z']
+];
+
+const readmadeStyle = `<style>
+.piece { animation: land .6s cubic-bezier(.2,.8,.2,1) backwards }
+.arrow { animation: nudge 2.4s ease-in-out infinite }
+@keyframes land { from { opacity: 0; transform: translateY(-9px) } }
+@keyframes nudge { 50% { transform: translateX(4px) } }
+@media (prefers-reduced-motion: reduce) { .piece, .arrow { animation: none } }
+</style>`;
+
+// The credit: logo and name on the left, pixels building up to a button on the right.
+function readmade(mobile) {
+  const [w, h, pad, size] = mobile ? [420, 92, 20, 52] : [900, 112, 28, 60];
+  const top = (h - size) / 2;
+  const left = pad + size + (mobile ? 14 : 20);
+  const [bw, bh] = mobile ? [136, 40] : [148, 44];
+  const bx = w - pad - bw;
+  const by = (h - bh) / 2;
+  const arrow = bx + bw - (mobile ? 28 : 34);
+  return svg(w, h, 'This profile is built with Readmade. Make yours at readmade.dev.', [
+    twinkleStyle, readmadeStyle, frame(0, 0, w, h),
+    !mobile && pixels({ left: 424, top: 18, columns: 14, rows: 4, strength: (c) => (c + 1) / 14 }),
+    `<g transform="translate(${pad} ${top}) scale(${size / 32})"><rect width="32" height="32" rx="8" fill="#0B0F0C"/><rect x=".25" y=".25" width="31.5" height="31.5" rx="7.75" fill="none" stroke="${C.border}" stroke-width=".5"/>`,
+    MARK.map(([fill, d], i) => `<path class="piece" style="animation-delay:${(0.15 + i * 0.14).toFixed(2)}s" fill="${fill}" d="${d}"/>`),
+    '</g>',
+    text(left, mobile ? 39 : 46, 'This profile is built with', { size: mobile ? 12 : 14, fill: C.muted }),
+    `<text x="${left}" y="${mobile ? 66 : 80}" font-size="${mobile ? 27 : 34}" letter-spacing="-.8" font-weight="600" fill="${C.text}">read<tspan font-weight="800" fill="${C.green}">made</tspan></text>`,
+    `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#39D353"/>`,
+    text(bx + (mobile ? 18 : 22), by + bh / 2 + 5, 'Make yours', { size: mobile ? 14 : 15, weight: 700, fill: '#0B0F0C' }),
+    `<path class="arrow" d="M${arrow} ${h / 2}h11m-5 -5l5 5l-5 5" fill="none" stroke="#0B0F0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+  ]);
+}
+
 // Four links sit edge to edge at 25% width each. Shifting each button inside its image
 // leaves even gaps while the row's outer edges stay flush with the cards.
 function link(name, href, position, mobile) {
@@ -241,6 +280,7 @@ function stack(mobile, theme) {
 const files = [
   ...variants('header', header),
   ...variants('footer', footer),
+  ...variants('readmade', readmade),
   ...variants('stack', stack),
   ...LINKS.flatMap(([id, name, source], i) => variants(`link-${id}`, (mobile, theme) => link(name, icon(source, theme), i, mobile))),
   ...PROJECTS.flatMap((p, i) => variants(`project-${p.id}`, (mobile, theme) => project(p, i % 2, mobile, theme)))

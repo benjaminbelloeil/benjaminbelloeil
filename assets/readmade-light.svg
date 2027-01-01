@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112" role="img" aria-label="This profile is built with Readmade. Make yours at readmade.dev.">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", Arial, sans-serif }
+.up { transform-box: fill-box; transform-origin: bottom; animation: up .7s cubic-bezier(.2,.8,.2,1) backwards }
+.right { transform-box: fill-box; transform-origin: left; animation: right .8s cubic-bezier(.2,.8,.2,1) backwards }
+.ring { animation: ring 1s cubic-bezier(.2,.8,.2,1) backwards }
+@keyframes up { from { transform: scaleY(0) } }
+@keyframes right { from { transform: scaleX(0) } }
+@keyframes ring { from { stroke-dasharray: 0 1000 } }
+@media (prefers-reduced-motion: reduce) { .up, .right, .ring { animation: none } }
+</style>
+<style>
+.twinkle { animation: twinkle 6s ease-in-out infinite }
+@keyframes twinkle { 50% { opacity: .25 } }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none } }
+</style>
+<style>
+.piece { animation: land .6s cubic-bezier(.2,.8,.2,1) backwards }
+.arrow { animation: nudge 2.4s ease-in-out infinite }
+@keyframes land { from { opacity: 0; transform: translateY(-9px) } }
+@keyframes nudge { 50% { transform: translateX(4px) } }
+@media (prefers-reduced-motion: reduce) { .piece, .arrow { animation: none } }
+</style>
+<rect x="0.5" y="0.5" width="899" height="111" rx="12" fill="#FFFFFF" stroke="#D1D9E0"/>
+<g opacity="0.44"><rect x="424" y="18.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.44"><rect x="424" y="58.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.49"><rect x="444" y="78.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.53"><rect x="464" y="38.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.81"><rect x="484" y="18.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.57"><rect x="484" y="78.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.61"><rect x="504" y="38.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.66"><rect x="524" y="18.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.97"><rect class="twinkle" style="animation-delay:-5.4s" x="524" y="58.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.66"><rect x="524" y="78.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.96"><rect x="544" y="58.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.32"><rect x="564" y="38.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.74"><rect x="564" y="78.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.79"><rect x="584" y="18.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.79"><rect x="584" y="58.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.79"><rect x="584" y="78.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.83"><rect x="604" y="18.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.83"><rect x="604" y="58.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.34"><rect x="604" y="78.0" width="16" height="16" rx="3" fill="#E8751A"/></g>
+<g opacity="0.56"><rect class="twinkle" style="animation-delay:-0.6s" x="624" y="18.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.69"><rect x="624" y="38.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.87"><rect x="624" y="58.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.91"><rect x="644" y="18.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.91"><rect x="644" y="38.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.91"><rect x="644" y="58.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.91"><rect x="644" y="78.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.96"><rect x="664" y="18.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.96"><rect x="664" y="38.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.78"><rect class="twinkle" style="animation-delay:-5.0s" x="664" y="58.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="0.96"><rect x="664" y="78.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="1.00"><rect x="684" y="18.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.91"><rect class="twinkle" style="animation-delay:-4.5s" x="684" y="38.0" width="16" height="16" rx="3" fill="#2DA44E"/></g>
+<g opacity="1.00"><rect x="684" y="58.0" width="16" height="16" rx="3" fill="#E1E5EA"/></g>
+<g opacity="0.32"><rect x="684" y="78.0" width="16" height="16" rx="3" fill="#E8751A"/></g>
+<g transform="translate(28 26) scale(1.875)"><rect width="32" height="32" rx="8" fill="#0B0F0C"/><rect x=".25" y=".25" width="31.5" height="31.5" rx="7.75" fill="none" stroke="#D1D9E0" stroke-width=".5"/>
+<path class="piece" style="animation-delay:0.15s" fill="#39d353" d="M6.5 5.5h5.7v21H6.5z"/>
+<path class="piece" style="animation-delay:0.29s" fill="#8df09d" d="M12.2 5.5h6.3a6.5 6.5 0 0 1 6.5 6.5h-5.7a1.3 1.3 0 0 0-1.3-1.3h-5.8z"/>
+<path class="piece" style="animation-delay:0.43s" fill="#26a641" d="M25 12a6.5 6.5 0 0 1-6.5 6.5h-6.3v-5.2h5.8a1.3 1.3 0 0 0 1.3-1.3z"/>
+<path class="piece" style="animation-delay:0.57s" fill="#ff8a1f" d="M12.2 18.5h6.3l6.8 8h-7z"/>
+</g>
+<text x="108" y="46" font-size="14" fill="#59636E" font-weight="400" text-anchor="start">This profile is built with</text>
+<text x="108" y="80" font-size="34" letter-spacing="-.8" font-weight="600" fill="#1F2328">read<tspan font-weight="800" fill="#2DA44E">made</tspan></text>
+<rect x="724" y="34" width="148" height="44" rx="22" fill="#39D353"/>
+<text x="746" y="61" font-size="15" fill="#0B0F0C" font-weight="700" text-anchor="start">Make yours</text>
+<path class="arrow" d="M838 56h11m-5 -5l5 5l-5 5" fill="none" stroke="#0B0F0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
