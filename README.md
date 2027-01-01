@@ -46,3 +46,7 @@
 <p>
   <picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/footer-mobile-light.svg" /><source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" /><img width="100%" src="./assets/footer.svg" alt="" /></picture>
 </p>
+
+<p align="center">
+  <sub>Built with <a href="https://readmade.dev/?from=github-profile">Readmade</a></sub>
+</p>
