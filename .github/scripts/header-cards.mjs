@@ -1,4 +1,4 @@
-// Builds the static part of the README: name header, link buttons, project cards, tech stack, Readmade card and footer.
+// Builds the static part of the README: name header, link buttons, project cards, tech stack and Readmade card.
 // To change any of them, edit NOW, PROJECTS or STACK below and push: header-cards.yml rebuilds the images.
 // Icons are "folder/file" from Devicon, or "si:name#colour" from Simple Icons (no colour: the text colour).
 import { readFile, writeFile } from 'node:fs/promises';
@@ -129,15 +129,6 @@ function header(mobile) {
     text(35, 129, 'Full-stack software & mobile apps', { size: 19, fill: C.soft }),
     text(35, 155, 'Monterrey, Mexico', { size: 15, fill: C.muted }),
     now(35, 188, NOW.join(''), 15)
-  ]);
-}
-
-// Dense at both ends and empty in the middle, closing the page with the header's pattern.
-function footer(mobile) {
-  const [w, columns] = mobile ? [420, 21] : [900, 45];
-  const middle = (columns - 1) / 2;
-  return svg(w, 36, 'Decorative contribution graph pattern', [
-    twinkleStyle, pixels({ left: 2, top: 0, columns, rows: 2, strength: (c) => Math.abs(c - middle) / middle })
   ]);
 }
 
@@ -279,7 +270,6 @@ function stack(mobile, theme) {
 
 const files = [
   ...variants('header', header),
-  ...variants('footer', footer),
   ...variants('readmade', readmade),
   ...variants('stack', stack),
   ...LINKS.flatMap(([id, name, source], i) => variants(`link-${id}`, (mobile, theme) => link(name, icon(source, theme), i, mobile))),
